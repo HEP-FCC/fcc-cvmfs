@@ -52,19 +52,24 @@ jobs:
         run: pip install pyyaml
 
       - name: Validate and generate tar listings
+        id: validate
         if: steps.changed.outputs.submission_files != ''
         env:
           SUBMISSION_FILES: ${{ steps.changed.outputs.submission_files }}
         run: |
           mkdir -p /tmp/pr-check
 
-          # Validation (dry-run) — markdown output
+          # Validation (dry-run) — markdown output; keep the exit code so the
+          # job can fail after the report has been written
+          rc=0
           python .github/scripts/process_bundles.py \
             --dry-run \
             --models-dir production_bundles \
             --output-format markdown \
             $SUBMISSION_FILES \
-            > /tmp/pr-check/validation.md 2>&1 || true
+            > /tmp/pr-check/validation.md 2>&1 || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          cat /tmp/pr-check/validation.md
 
           # Tar listings for local sources
           python3 -I - <<'PYEOF'
@@ -127,12 +132,11 @@ jobs:
                   f.writelines(out_lines)
           PYEOF
 
-      - name: Post or update PR comment
+      - name: Write validation report
         if: steps.changed.outputs.submission_files != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          # Build comment body from validation output + listings
+          # Build the report from validation output + listings; it goes to the
+          # job summary (always) and to the PR comment (same-repository PRs)
           {
             echo "<!-- fcc-bundles-validation -->"
             cat /tmp/pr-check/validation.md
@@ -142,7 +146,24 @@ jobs:
               cat /tmp/pr-check/listings.md
             fi
           } > /tmp/pr-check/comment.md
+          cat /tmp/pr-check/comment.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Note for pull requests from forks
+        if: >-
+          steps.changed.outputs.submission_files != '' &&
+          github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          # GITHUB_TOKEN is read-only for pull_request runs from forks, so the
+          # comment cannot be posted; the report is in the job summary instead
+          echo "::notice::Pull request from a fork: validation report is in the job summary, no PR comment posted."
+
+      - name: Post or update PR comment
+        if: >-
+          steps.changed.outputs.submission_files != '' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           PR_NUM=${{ github.event.pull_request.number }}
           REPO=${{ github.repository }}
 
@@ -166,3 +187,9 @@ jobs:
             gh pr comment "$PR_NUM" --body-file /tmp/pr-check/comment.md
             echo "Posted new comment"
           fi
+
+      - name: Fail if validation failed
+        if: steps.changed.outputs.submission_files != '' && steps.validate.outputs.rc != '0'
+        run: |
+          echo "::error::Bundle validation failed, see the job summary."
+          exit 1
