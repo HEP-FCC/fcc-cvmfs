@@ -1,0 +1,12 @@
+bundle: FCCConfig_Delphes
+versions:
+- release: main-b4fea62
+  version: '01'
+  source-location: fccconfigdelphes-main-b4fea62.tgz
+  sha256: 28e2131896e1ef18f209c8ed20e7a996df376952e1a323a30da4ebe452de2702
+  added: '2026-12-15T10:03:56+00:00'
+  readme: 'Delphes detector and EDM4hep output cards (IDEA, CLD) from FCC-config
+
+    FCCee/Delphes at main commit b4fea62, no additions.
+
+    '
