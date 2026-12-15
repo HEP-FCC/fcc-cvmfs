@@ -26,3 +26,11 @@ versions:
     high-level reco, and steering scripts for CLD full simulation.
 
     '
+- release: r2026-09-09
+  version: '01'
+  source-location: fccconfigcld-r2026-09-09.tgz
+  sha256: fd9d3fa8e8df67fb996c3a49640aac26347c4c5a5ab950555fb30cd454c45cc9
+  added: '2026-12-15T10:02:35+00:00'
+  readme: 'Plain packaging of CLDConfig release r2026-09-09, no additions.
+
+    '
