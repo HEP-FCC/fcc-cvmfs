@@ -34,3 +34,11 @@ versions:
   readme: 'Plain packaging of CLDConfig release r2026-09-09, no additions.
 
     '
+- release: r2026-12-10
+  version: '01'
+  source-location: fccconfigcld-r2026-12-10.tgz
+  sha256: 013bf78e243bd5b12a667409354508a2526972853817413ff8f0308901c5d776
+  added: '2026-12-15T10:03:02+00:00'
+  readme: 'Plain packaging of CLDConfig release r2026-12-10, no additions.
+
+    '

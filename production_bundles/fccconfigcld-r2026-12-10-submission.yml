@@ -1,7 +1,0 @@
-bundles:
-  - bundle: FCCConfig_CLD
-    release: r2026-12-10
-    version: "01"
-    source-location: fccconfigcld-r2026-12-10.tgz
-    readme: |
-      Plain packaging of CLDConfig release r2026-12-10, no additions.
