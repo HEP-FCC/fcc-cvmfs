@@ -1,0 +1,10 @@
+bundles:
+  - bundle: FCCConfig_ILD
+    release: fccee-v01-00
+    version: "01"
+    source-location: https://github.com/pkontaxa/fcc-cvmfs/releases/download/ildconfig-fccee-v01-00-bundle-01/fccconfigild-fccee-v01-00-01.tgz
+    readme: |
+      ILDConfig fccee-v01-00 for FCC-ee simulation and reconstruction.
+      Upstream commit 760ab46107ef64bea73d3413aa136a190b84bb96.
+      Contents of StandardConfig/production/ at the bundle root, with upstream LICENCE and AUTHORS.
+      ddsim_steer.py and ILDReconstruction.py are at the root. Relative paths and symlinks are preserved.
