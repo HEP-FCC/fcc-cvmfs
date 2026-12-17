@@ -10,3 +10,13 @@ versions:
     FCCee/Delphes at main commit b4fea62, no additions.
 
     '
+- release: v0.5.0
+  version: '01'
+  source-location: fccconfigdelphes-v0.5.0.tgz
+  sha256: 9287800ac4f23b66ff44eaf0344b5ddfed4fc4a97d7a6c7a3a4c11c9fb20e266
+  added: '2026-12-17T12:28:19+00:00'
+  readme: 'Delphes detector and EDM4hep output cards (IDEA, CLD) from FCC-config
+
+    release v0.5.0 (FCCee/Delphes), no additions.
+
+    '
